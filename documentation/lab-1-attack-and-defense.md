@@ -66,3 +66,41 @@ Process command-line auditing was also enabled through Group Policy.
 - Simulate controlled privilege escalation.
 - Investigate account and security group changes.
 - Complete the incident investigation report.
+
+## Privilege Escalation Simulation
+
+A controlled local administrator privilege change was simulated on CLIENT01.
+
+- Used the local LabAdmin account to add HOMELAB\amorgan to the local Administrators group.
+- Verified the change using Windows Security Event ID 4732.
+- Removed HOMELAB\amorgan from the local Administrators group.
+- Verified the removal using Event ID 4733.
+
+This demonstrated how an administrator can temporarily grant elevated workstation privileges and how Windows auditing records those changes.
+
+The IT-Admins Active Directory group does not automatically grant Domain Admin privileges.
+
+## Process Creation Auditing
+
+Configured and verified process creation auditing on CLIENT01.
+
+- Launched Notepad to generate a process creation event.
+- Located Event ID 4688 in the Windows Security log.
+- Verified that command-line information was included in the event.
+
+## Sysmon Verification
+
+Installed Sysmon on CLIENT01.
+
+- Verified that the Sysmon64 service was running.
+- Confirmed that the Microsoft-Windows-Sysmon/Operational log was collecting events.
+- Retrieved recent Sysmon events using PowerShell.
+
+## Account Lockout Verification
+
+Simulated five failed login attempts against the test account.
+
+- Located Event ID 4625 for failed logon activity.
+- Located Event ID 4740 on the domain controller for the account lockout.
+- Unlocked the account through Active Directory Users and Computers.
+- Successfully signed in after account recovery.
