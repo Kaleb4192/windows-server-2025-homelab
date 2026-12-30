@@ -224,3 +224,31 @@ Created and linked a Group Policy Object (GPO) named `Domain Security Baseline` 
 The exported GPO backup is stored in:
 
 `configuration/Domain-Security-Baseline-Backup.zip`
+
+
+
+
+
+
+## Windows 11 Domain-Joined Workstation
+
+Created a Windows 11 Pro virtual machine named `CLIENT01` using Oracle VirtualBox.
+
+### Network Configuration
+
+| Adapter | Configuration |
+|---|---|
+| Adapter 1 | NAT |
+| Adapter 2 | Host-Only |
+| Static IP | 192.168.56.20 |
+| DNS Server | 192.168.56.10 |
+
+### Domain Integration
+
+- Joined `CLIENT01` to `homelab.local`.
+- Authenticated using the domain Administrator account.
+- Moved the computer object into the `Workstations` OU.
+- Verified connectivity to DC01 using `ping`.
+- Verified DNS resolution using `nslookup homelab.local`.
+- Ran `gpupdate /force`.
+- Confirmed `Domain Security Baseline` appeared under Applied Group Policy Objects using `gpresult /r`.
