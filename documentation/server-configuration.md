@@ -84,3 +84,31 @@ Screenshots documenting the completed configuration are available in the `screen
 **Completed:** Initial Windows Server configuration, network setup, Active Directory installation, and Domain Controller promotion.
 
 **Next:** Verify Active Directory and DNS functionality before configuring domain users, organizational units, and Group Policy.
+
+
+
+
+
+
+
+## DNS Configuration and Verification
+
+### DNS Configuration
+- Configured the Windows Server 2025 domain controller (DC01) as the DNS server for the `homelab.local` domain.
+- Configured the Host-Only network adapter with the static IP address `192.168.56.10`.
+- Set the Host-Only adapter's preferred DNS server to `127.0.0.1`.
+- Kept the NAT adapter enabled for internet connectivity.
+- Disabled DNS registration on the NAT adapter to prevent its address from being registered in the domain DNS zone.
+
+### DNS Record Troubleshooting
+- Identified incorrect DNS A records registering the NAT address `10.0.2.15`.
+- Removed the incorrect records for the domain root and `dc01`.
+- Preserved the correct Host-Only address records.
+
+### DNS Verification
+- Ran `nslookup homelab.local` from the domain controller.
+- Confirmed that the domain resolved successfully to `192.168.56.10`.
+- Verified that the incorrect NAT address `10.0.2.15` was no longer returned.
+
+### Screenshot Evidence
+- `screenshots/dns-resolution-test.png` — Successful DNS resolution of `homelab.local` to the domain controller's Host-Only IP address.
