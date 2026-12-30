@@ -252,3 +252,50 @@ Created a Windows 11 Pro virtual machine named `CLIENT01` using Oracle VirtualBo
 - Verified DNS resolution using `nslookup homelab.local`.
 - Ran `gpupdate /force`.
 - Confirmed `Domain Security Baseline` appeared under Applied Group Policy Objects using `gpresult /r`.
+
+## Advanced Audit Policies
+
+Created and linked two Group Policy Objects to enable security auditing.
+
+### Workstation Audit Policy
+
+Linked to the Workstations OU.
+
+Configured:
+- Audit Credential Validation: Success and Failure
+- Audit Logon: Success and Failure
+- Audit Account Lockout: Success
+- Audit Special Logon: Success
+- Audit User Account Management: Success and Failure
+- Audit Security Group Management: Success and Failure
+- Audit Process Creation: Success
+
+Enabled command-line inclusion in process creation events.
+
+### Domain Controller Audit Policy
+
+Linked to the Domain Controllers OU.
+
+Configured:
+- Audit Credential Validation: Success and Failure
+- Audit Kerberos Authentication Service: Success and Failure
+- Audit Kerberos Service Ticket Operations: Success and Failure
+- Audit User Account Management: Success and Failure
+- Audit Security Group Management: Success and Failure
+- Audit Logon: Success and Failure
+- Audit Account Lockout: Success
+- Audit Special Logon: Success
+- Audit Process Creation: Success
+
+Enabled command-line inclusion in process creation events.
+
+## Sysmon Installation
+
+Installed Microsoft Sysmon on CLIENT01 using the official Microsoft Sysinternals download.
+
+Verification:
+- Confirmed Sysmon64 service was running.
+- Confirmed Microsoft-Windows-Sysmon/Operational event log was collecting events.
+- Retrieved recent Sysmon events using PowerShell.
+
+Sysmon is currently running with its default configuration.
