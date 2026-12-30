@@ -183,3 +183,44 @@ Created the following Global Security groups:
 - `screenshots/ad-hr-users-groups.png`
 - `screenshots/ad-finance-users-groups.png`
 - `screenshots/ad-service-account.png`
+
+
+
+
+
+## Group Policy Security Baseline
+
+Created and linked a Group Policy Object (GPO) named `Domain Security Baseline` to the `homelab.local` domain.
+
+### Password Policy
+
+| Setting | Configured Value |
+|---|---|
+| Enforce password history | 24 passwords |
+| Maximum password age | 90 days |
+| Minimum password age | 1 day |
+| Minimum password length | 14 characters |
+| Password complexity | Enabled |
+| Reversible password encryption | Disabled |
+
+### Account Lockout Policy
+
+| Setting | Configured Value |
+|---|---|
+| Account lockout threshold | 5 invalid attempts |
+| Account lockout duration | 15 minutes |
+| Reset account lockout counter after | 15 minutes |
+
+### Verification
+
+- Confirmed the GPO was linked to the domain.
+- Confirmed the GPO appeared under Applied Group Policy Objects in `gpresult /r`.
+- Ran `gpupdate /force`.
+- Verified the effective domain password policy using `Get-ADDefaultDomainPasswordPolicy`.
+- Exported the GPO backup.
+
+### Backup
+
+The exported GPO backup is stored in:
+
+`configuration/Domain-Security-Baseline-Backup.zip`
