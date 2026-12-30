@@ -91,6 +91,7 @@ Screenshots documenting the completed configuration are available in the `screen
 
 
 
+
 ## DNS Configuration and Verification
 
 ### DNS Configuration
@@ -112,3 +113,29 @@ Screenshots documenting the completed configuration are available in the `screen
 
 ### Screenshot Evidence
 - `screenshots/dns-resolution-test.png` — Successful DNS resolution of `homelab.local` to the domain controller's Host-Only IP address.
+
+
+
+
+
+
+
+## Active Directory Organizational Units
+
+Created and verified the following Organizational Unit (OU) structure in the `homelab.local` domain.
+
+### Domain Structure
+
+- **User Accounts**
+  - IT
+  - HR
+  - Finance
+- **Workstations**
+- **Servers**
+- **Service Accounts**
+
+### Configuration Notes
+
+- Enabled accidental-deletion protection on the custom OUs.
+- Retained the default Windows `Users` and `Computers` containers.
+- Created separate OUs to organize domain users, workstations, servers, and service accounts.
