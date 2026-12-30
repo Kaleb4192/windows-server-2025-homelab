@@ -139,3 +139,47 @@ Created and verified the following Organizational Unit (OU) structure in the `ho
 - Enabled accidental-deletion protection on the custom OUs.
 - Retained the default Windows `Users` and `Computers` containers.
 - Created separate OUs to organize domain users, workstations, servers, and service accounts.
+
+
+
+
+
+
+
+## Active Directory Users and Security Groups
+
+### Domain User Accounts
+
+Created the following domain user accounts:
+
+| Department | Name | Username |
+|---|---|---|
+| IT | Alex Morgan | `amorgan` |
+| HR | Jamie Taylor | `jtaylor` |
+| Finance | Chris Reed | `creed` |
+| Service Accounts | svc-backup | `svc-backup` |
+
+### Security Groups
+
+Created the following Global Security groups:
+
+| Group | Department | Member |
+|---|---|---|
+| IT-Admins | IT | `amorgan` |
+| HR-Users | HR | `jtaylor` |
+| Finance-Users | Finance | `creed` |
+
+### Configuration Notes
+
+- Created separate user accounts for each department.
+- Created a dedicated service account named `svc-backup`.
+- Created Global Security groups for department-based access management.
+- Added each department user to the corresponding security group.
+- `IT-Admins` membership does not grant Domain Administrator privileges.
+
+### Screenshot Evidence
+
+- `screenshots/ad-it-users-groups.png`
+- `screenshots/ad-hr-users-groups.png`
+- `screenshots/ad-finance-users-groups.png`
+- `screenshots/ad-service-account.png`
